@@ -61,8 +61,8 @@ Everything agreed during the scoping discussion. If a later change contradicts t
 See `DESIGN_BRIEF.md`.
 
 ## Infrastructure
-- Static site, no backend. Cloudflare Pages for the site, Cloudflare R2 for large data files. Code + pipeline on GitHub.
-- Historical data is frozen and versioned. Post-independence indicators (World Bank, trade) are refreshed monthly by a scheduled GitHub Action, never fetched client-side.
+- Static site, no backend, hosted free on **GitHub Pages** (deployed by `.github/workflows/pages.yml` on every push to `main`). Data files are served from the same repo. Code + pipeline on GitHub. Cloudflare Pages + R2 were considered at scoping and dropped to keep the project free and in one place.
+- Historical data is frozen and versioned. A scheduled GitHub Action checks monthly for newer source versions and opens an issue when it finds one; data are rebuilt by the pipeline, never fetched client-side.
 - Each dataset shows an "updated on" stamp.
 - Curated data lives in plain CSVs editable without code.
 - Correspondence submissions become GitHub issues for approval.
