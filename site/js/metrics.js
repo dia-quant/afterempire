@@ -46,7 +46,7 @@
         .on("mousemove", function (ev) { d3.select(this).attr("opacity", 1).attr("stroke-width", 2.5); showTip(`<b>${esc(short(c))}</b> · ${EMP[c.coloniser]} until ${c.indep}<br>${pts.map((p) => `${p[0]} ${p[1].toFixed(2)}`).join(" · ")}`, ev); })
         .on("mouseleave", function () { d3.select(this).attr("opacity", 0.45).attr("stroke-width", 1.2); hideTip(); });
     }
-    const keys = [];
+    const keys = [], labels = [];
     for (const k of ["GBR", "FRA", "PRT", "NLD"]) {
       const group = cur.filter(([, c]) => c.coloniser === k);
       if (!group.length) continue;
@@ -54,9 +54,13 @@
       if (med.length < 2) continue;
       svg.append("path").datum(med).attr("fill", "none").attr("stroke", C[k]).attr("stroke-width", 3).attr("d", line).style("pointer-events", "none");
       const last = med[med.length - 1];
-      svg.append("text").attr("class", "dlabel").attr("x", x(last[0]) + 8).attr("y", y(last[1]) + 4).text(`${EMP[k]} ${last[1].toFixed(2)}`);
+      labels.push({ x: x(last[0]) + 8, y: y(last[1]) + 4, text: `${EMP[k]} ${last[1].toFixed(2)}` });
       keys.push(`<span><i class="sw" style="--c:${C[k]}"></i>${EMP[k]} (${group.length})</span>`);
     }
+    // end labels: keep at least 14px apart so close medians stay readable
+    labels.sort((p, q) => p.y - q.y);
+    for (let i = 1; i < labels.length; i++) labels[i].y = Math.max(labels[i].y, labels[i - 1].y + 14);
+    for (const l of labels) svg.append("text").attr("class", "dlabel").attr("x", l.x).attr("y", l.y).text(l.text);
     $("w1-key").innerHTML = keys.join("");
     window.Reveal && Reveal.chart(el);
   }
