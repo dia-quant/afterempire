@@ -17,6 +17,9 @@ Openness and government share are shown as context only (comparing them with lar
 the US misleads). Inheritance index = mean similarity to the country's own former coloniser.
 Nearest model = whichever of {own former coloniser, Soviet model, US/Bretton Woods model} is most similar.
 Non-curated countries have only legal origin and UN agreement, and are marked as such.
+Legal origin follows La Porta et al. (2008) as carried in CEPII Gravity (socialist before the 1990s transitions where
+La Porta says so); hand codings are used only where La Porta has no entry. Hand codings are the values after the external
+check in pipeline/check_codings.py; each row's check result is passed to the site.
 Descriptive only: it says whom a system resembles, not why.
 
 Output: site/data/systems.json, data/processed/systems_report.md
@@ -60,7 +63,11 @@ for v in periods.values():
 
 OVERRIDE = {r["holding_id"]: int(r["year"]) for r in csv.DictReader(open(CUR / "independence_overrides.csv", encoding="utf-8"))}
 MAIN = {"IND": "ind", "GHA": "gha", "MYS": "fms", "ZAF": "cap", "CMR": "cmr", "TGO": "tgo", "IDN": "idn", "CAN": "can",
-        "TTO": "tri", "VNM": "vnm_n", "SOM": "som", "PNG": "pap", "TZA": "tza", "NGA": "nga", "YEM": "ade"}
+        "TTO": "tri", "VNM": "vnm_n", "SOM": "som", "PNG": "pap", "TZA": "tza", "NGA": "nga", "YEM": "ade", "BEN": "ben"}
+# rule that counts as colonial before independence (the dominions held some territories for the Crown)
+RULERS = FOCUS | {"AUS", "NZL", "ZAF"}
+VIA = {"PNG": "GBR", "NAM": "GBR", "WSM": "GBR", "NRU": "GBR"}
+EXCLUDE = {"GNQ", "PSE", "HKG", "MAC", "CHN"}  # Spanish colony; no single successor; returned to China
 countries = {}
 by_iso = defaultdict(list)
 for hid, h in holdings.items():
@@ -69,13 +76,15 @@ for iso, hids in by_iso.items():
     hid = MAIN.get(iso) or (hids[0] if len(hids) == 1 else None)
     if not hid:
         continue
+    if iso in EXCLUDE:
+        continue
     seen, indep, coloniser = False, None, None
     for s, e, c, st in periods[hid]:
-        if c != "SOV":
+        if c in RULERS:
             seen = True
             if c in FOCUS:
                 coloniser = c
-        elif seen and s >= 1800 and indep is None:
+        elif c == "SOV" and seen and s >= 1800 and indep is None:
             indep = s
     # coloniser = last focus-empire ruler before independence
     if indep:
@@ -83,7 +92,7 @@ for iso, hids in by_iso.items():
         for s, e, c, st in periods[hid]:
             if s < indep and c in FOCUS:
                 last = c
-        coloniser = last
+        coloniser = VIA.get(iso, last)
     indep = OVERRIDE.get(hid, indep)
     if indep and coloniser and indep >= 1900:
         countries[iso] = {"holding": hid, "coloniser": coloniser, "indep": indep, "name": holdings[hid]["name"]}
@@ -98,6 +107,20 @@ un = pd.read_parquet(RAW / "unvotes/agree_ref.parquet")
 un = un[(un.year >= 1950) & (un.year <= 2019)].copy()
 un["dec"] = un.year.map(dec_of)
 un_dec = un.groupby(["iso3c", "ref", "dec"])["agree"].mean()
+
+
+_lp = pd.read_csv(RAW / "gravity/legal_origin_laporta.csv").set_index("iso3_o")
+_LP_OLD = {1: "civil", 2: "socialist", 3: "common", 4: "german", 5: "scandinavian"}
+_LP_NEW = {1: "civil", 2: "common", 3: "german", 4: "scandinavian"}
+
+
+def laporta(iso, dec=None):
+    """La Porta legal origin; before the 1990s the pre-transition family (socialist where it applies)."""
+    if iso not in _lp.index:
+        return None
+    old = dec is not None and dec < "1990s"
+    v = (_lp.legal_old if old else _lp.legal_new).get(iso)
+    return (_LP_OLD if old else _LP_NEW).get(v) if v == v else None
 
 
 def pwt_val(iso, dec, col):
@@ -120,6 +143,8 @@ hand = defaultdict(lambda: defaultdict(dict))
 cname = {}
 static = defaultdict(dict)
 review = defaultdict(int)
+checks = defaultdict(dict)
+check_n = defaultdict(lambda: defaultdict(int))
 src_by = defaultdict(set)
 rev_by = defaultdict(lambda: defaultdict(int))
 for r in csv.DictReader(open(CUR / "systems_codings.csv", encoding="utf-8")):
@@ -134,6 +159,10 @@ for r in csv.DictReader(open(CUR / "systems_codings.csv", encoding="utf-8")):
     else:
         hand[r["iso3"]][r["decade"]][r["dimension"]] = v
     review[r["review"].strip().lower() or "unreviewed"] += 1
+    if r.get("check"):
+        check_n[r["iso3"]][r["check"]] += 1
+        if r["decade"] != "static" and r["check"] in ("revised", "flag"):
+            checks[(r["iso3"], r["decade"])][r["dimension"]] = [r["check"], r.get("value_original", ""), r.get("check_note", ""), r.get("check_source", "")]
 
 
 def sim(dim, a, model, coloniser, dec):
@@ -158,7 +187,7 @@ out = {}
 for iso, c in sorted(countries.items()):
     col = c["coloniser"]
     curated = iso in lin["countries"]
-    legal = static[iso].get("legal_origin") or LEGAL_DEFAULT[col]
+    legal = laporta(iso) or static[iso].get("legal_origin") or LEGAL_DEFAULT[col]
     decs = {}
     for dec in DECADES:
         start = int(dec[:4])
@@ -178,7 +207,7 @@ for iso, c in sorted(countries.items()):
                 s = sim(dim, row[dim], m, col, dec)
                 if s is not None:
                     parts[dim] = round(s, 3)
-            parts["legal_origin"] = sim("legal_origin", legal, m, col, dec)
+            parts["legal_origin"] = sim("legal_origin", laporta(iso, dec) or legal, m, col, dec)
             if row["un"][m] is not None:
                 parts["un"] = row["un"][m]
             sims[m] = parts
@@ -192,6 +221,10 @@ for iso, c in sorted(countries.items()):
         row["inherit"] = mean.get(col)
         row["nearest"] = max(near, key=near.get) if near else None
         row["dims"] = sorted(sims.get(col, {}).keys())
+        if checks.get((iso, dec)):
+            row["checks"] = checks[(iso, dec)]
+        if laporta(iso, dec) and laporta(iso, dec) != legal:
+            row["legal_origin"] = laporta(iso, dec)
         decs[dec] = row
     if not decs:
         continue
@@ -210,12 +243,13 @@ for iso, c in sorted(countries.items()):
             persist[dim] = None if first is None else max(0, first - c["indep"])
     if iso in cname:
         c = {**c, "name": cname[iso]}
-    entry = {**c, "curated": curated, "legal_origin": legal, "legal_derived": iso not in static or "legal_origin" not in static[iso],
+    entry = {**c, "curated": curated, "legal_origin": legal, "legal_derived": laporta(iso) is None and (iso not in static or "legal_origin" not in static[iso]),
              "admin_tradition": static[iso].get("admin_tradition"), "decades": decs, "persistence": persist}
     if curated:
         entry["lineage"] = lin["countries"][iso]
         entry["sources"] = sorted(src_by[iso])
         entry["review"] = dict(rev_by[iso])
+        entry["check"] = dict(check_n[iso])
     out[iso] = entry
 
 # metropole trade share by decade (from the trade layer)
@@ -231,7 +265,8 @@ for iso, e in out.items():
 
 payload = {"meta": {"generated": date.today().isoformat(), "decades": DECADES, "models": models, "model_order": MODELS,
                     "institution_affinity": inst_aff, "monetary_affinity": mon_aff,
-                    "review": dict(review)},
+                    "review": dict(review),
+                    "check": {k: sum(v.get(k, 0) for v in check_n.values()) for k in ("ok", "revised", "flag", "not_checkable")}},
            "countries": out}
 with open(ROOT / "site/data/systems_panel.csv", "w", newline="", encoding="utf-8") as f:
     w = csv.writer(f)

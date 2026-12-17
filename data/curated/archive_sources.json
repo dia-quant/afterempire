@@ -163,11 +163,11 @@
  },
  {
   "name": "V-Dem",
-  "status": "further",
-  "use": "Indicators of state ownership of the economy and of political institutions.",
-  "citation": "Coppedge, M. et al. V-Dem Dataset. Varieties of Democracy Project.",
-  "licence": "See the provider's terms.",
-  "coverage": "1789–present",
+  "status": "use",
+  "use": "State ownership of the economy (v2clstown), used to check the hand-coded planning regimes and in the research robustness analysis.",
+  "citation": "Coppedge, M. et al. V-Dem Country-Year Dataset. Varieties of Democracy (V-Dem) Project, via the vdemdata R package (github.com/vdeminstitute/vdemdata).",
+  "licence": "CC BY-SA 4.0.",
+  "coverage": "1789–2025 · all countries except some small island states",
   "link": "https://v-dem.net/"
  },
  {
@@ -210,9 +210,18 @@
   "name": "Afterempire development codings",
   "status": "use",
   "use": "Planning regime, planning institution and monetary arrangement by decade for 21 countries, with qualitative lineages.",
-  "citation": "Atal, D. (2026). Afterempire: data/curated/systems_codings.csv (review sheet) and data/curated/lineages.json. Drafted from the sources cited row by row. Zenodo, doi:10.5281/zenodo.24281902.",
+  "citation": "Atal, D. (2026). Afterempire: data/curated/systems_codings.csv (review sheet) and data/curated/lineages.json. Drafted from the sources cited row by row and checked against external datasets and records (pipeline/check_codings.py). Zenodo, doi:10.5281/zenodo.24281902.",
   "licence": "CC BY 4.0 (code under MIT).",
   "coverage": "1950s–2010s",
   "link": "https://doi.org/10.5281/zenodo.24281902"
+ },
+ {
+  "name": "Ilzetzki, Reinhart & Rogoff (2019)",
+  "status": "use",
+  "use": "De facto exchange-rate regimes and anchor currencies, used to check the hand-coded monetary arrangements.",
+  "citation": "Ilzetzki, E., Reinhart, C. M. and Rogoff, K. S. (2019). Exchange Arrangements Entering the Twenty-First Century: Which Anchor Will Hold? Quarterly Journal of Economics 134(2): 599–646. Data: Harvard Dataverse, doi:10.7910/DVN/IDEXPY.",
+  "licence": "CC0 1.0.",
+  "coverage": "1940–2016 · 194 countries",
+  "link": "https://doi.org/10.7910/DVN/IDEXPY"
  }
 ]

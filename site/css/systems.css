@@ -183,3 +183,8 @@ body.graph::before { background: var(--ui-beige); }
 .ci-ramp span { height: 12px; background: linear-gradient(90deg, color-mix(in srgb, var(--c) 80%, #fbfaf7), color-mix(in srgb, var(--c) 12%, #fbfaf7)); }
 .ci-ends { display: flex; justify-content: space-between; font-family: var(--f-mono); font-size: 10.5px; }
 @media (max-width: 760px) { .ci { grid-template-columns: 1fr; } }
+
+/* external-check marks in the codings table */
+.ctable td.cat .chk { font-family: var(--f-mono); font-weight: 600; margin-left: 4px; }
+.chk-key { font-family: var(--f-mono); font-size: 10.5px; color: var(--ink-dim); margin: 6px 0 0; }
+.sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
