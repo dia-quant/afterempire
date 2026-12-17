@@ -1,0 +1,100 @@
+iso3,name,coloniser,indep,group
+AGO,Angola,PRT,1975,core
+ARE,Trucial States / UAE,GBR,1971,core
+ATG,Antigua and Barbuda,GBR,1981,core
+AUS,Australia,GBR,1942,dominion
+BEN,Dahomey / Benin,FRA,1960,core
+BFA,Upper Volta / Burkina Faso,FRA,1960,core
+BGD,Bengal / Bangladesh,GBR,1971,core
+BHR,Bahrain,GBR,1971,core
+BHS,Bahamas,GBR,1973,core
+BLZ,British Honduras / Belize,GBR,1981,core
+BRB,Barbados,GBR,1966,core
+BRN,Brunei,GBR,1984,core
+BTN,Bhutan,GBR,1949,core
+BWA,Bechuanaland / Botswana,GBR,1966,core
+CAF,Ubangi-Shari / Central African Republic,FRA,1960,core
+CAN,British North America / Canada,GBR,1931,dominion
+CIV,Côte d'Ivoire,FRA,1960,core
+CMR,Kamerun / Cameroun,FRA,1960,core
+COG,French Congo / Congo,FRA,1960,core
+COM,Comoros,FRA,1975,core
+CPV,Cape Verde,PRT,1975,core
+CYP,Cyprus,GBR,1960,core
+DJI,French Somaliland / Djibouti,FRA,1977,core
+DMA,Dominica,GBR,1978,core
+DZA,Algeria,FRA,1962,core
+EGY,Egypt,GBR,1922,core
+ERI,Eritrea,GBR,1952,occupation_only
+FJI,Fiji,GBR,1970,core
+GAB,Gabon,FRA,1960,core
+GHA,Gold Coast / Ghana,GBR,1957,core
+GIN,French Guinea / Guinea,FRA,1958,core
+GMB,Gambia,GBR,1965,core
+GNB,Portuguese Guinea / Guinea-Bissau,PRT,1974,core
+GRD,Grenada,GBR,1974,core
+GUY,Demerara-Essequibo / British Guiana,GBR,1966,core
+IDN,Dutch East Indies / Indonesia,NLD,1949,core
+IND,British India / India,GBR,1947,core
+IRL,Ireland,GBR,1937,dominion
+IRQ,Iraq,GBR,1932,core
+JAM,Jamaica,GBR,1962,core
+JOR,Transjordan / Jordan,GBR,1946,core
+KEN,Kenya,GBR,1963,core
+KHM,Cambodia,FRA,1953,core
+KIR,Gilbert Islands / Kiribati,GBR,1979,core
+KNA,Saint Kitts and Nevis,GBR,1983,core
+KWT,Kuwait,GBR,1961,core
+LAO,Laos,FRA,1953,core
+LBN,Lebanon,FRA,1943,core
+LBY,Libya,GBR,1951,occupation_only
+LCA,Saint Lucia,GBR,1979,core
+LKA,Ceylon / Sri Lanka,GBR,1948,core
+LSO,Basutoland / Lesotho,GBR,1966,core
+MAR,Morocco,FRA,1956,core
+MDG,Madagascar,FRA,1960,core
+MDV,Maldives,GBR,1965,core
+MLI,French Sudan / Mali,FRA,1960,core
+MLT,Malta,GBR,1964,core
+MMR,Burma / Myanmar,GBR,1948,core
+MOZ,Mozambique,PRT,1975,core
+MRT,Mauritania,FRA,1960,core
+MUS,Mauritius,GBR,1968,core
+MWI,Nyasaland / Malawi,GBR,1964,core
+MYS,Malay States / Malaya,GBR,1957,core
+NAM,South West Africa / Namibia,GBR,1990,via_dominion
+NER,Niger,FRA,1960,core
+NGA,Nigeria,GBR,1960,core
+NRU,Nauru,GBR,1968,via_dominion
+NZL,New Zealand,GBR,1947,dominion
+PAK,Sindh-Punjab / Pakistan,GBR,1947,core
+PNG,Papua,GBR,1975,via_dominion
+QAT,Qatar,GBR,1971,core
+SDN,Sudan,GBR,1956,core
+SEN,Senegal,FRA,1960,core
+SGP,Singapore,GBR,1963,core
+SLB,Solomon Islands,GBR,1978,core
+SLE,Sierra Leone,GBR,1961,core
+SOM,Italian Somaliland,GBR,1960,mixed
+STP,São Tomé and Príncipe,PRT,1975,core
+SUR,Suriname,NLD,1975,core
+SWZ,Swaziland / Eswatini,GBR,1968,core
+SYC,Seychelles,GBR,1976,core
+SYR,Syria,FRA,1946,core
+TCD,Chad,FRA,1960,core
+TGO,Togoland / Togo,FRA,1960,core
+TLS,Portuguese Timor / Timor-Leste,PRT,2002,late
+TON,Tonga,GBR,1970,core
+TTO,Trinidad,GBR,1962,core
+TUN,Tunisia,FRA,1956,core
+TUV,Ellice Islands / Tuvalu,GBR,1978,core
+TZA,Tanganyika,GBR,1961,core
+UGA,Uganda,GBR,1962,core
+VCT,Saint Vincent,GBR,1979,core
+VNM,Tonkin and Annam (North Vietnam),FRA,1954,core
+VUT,New Hebrides / Vanuatu,GBRFRA,1980,mixed
+WSM,Samoa,GBR,1962,via_dominion
+YEM,Aden,GBR,1967,core
+ZAF,Cape Colony / South Africa,GBR,1931,dominion
+ZMB,Northern Rhodesia / Zambia,GBR,1964,core
+ZWE,Southern Rhodesia / Zimbabwe,GBR,1980,core

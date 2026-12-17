@@ -28,6 +28,16 @@ Built entirely on open data. Sources and licences are listed in The Archive.
 | Archive cards | `python pipeline/build_archive.py` |
 | Check for newer source versions | `python pipeline/check_sources.py` (runs monthly; opens an issue if something is newer) |
 
+Research analysis (for the paper; does not change the site):
+
+| Step | Command |
+|---|---|
+| Download and condense the systems sources (UN votes, Penn World Table, CEPII legal origins, V-Dem, Ilzetzki–Reinhart–Rogoff) | `python pipeline/fetch_systems_sources.py` |
+| Check every hand coding against those sources | `python pipeline/check_codings.py` → `data/processed/coding_check_report.md` |
+| Robustness: no-currency, wrong-coloniser placebo, full sample of ex-colonies | `python pipeline/analyse_systems.py` → `data/processed/robustness_report.md` |
+
+Python packages: `pip install -r requirements.txt`.
+
 Raw downloads live in `data/raw/` and are not committed; see `docs/DECISIONS.md` and Terms of Account for sources.
 Reviewing codings: `docs/REVIEW_SHEET.md`.
 

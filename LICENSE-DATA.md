@@ -8,7 +8,8 @@
 This covers the curated files written for the project:
 - `data/curated/holdings.csv`, `periods.csv`, `independence_overrides.csv`, `trade_codes.csv`
 - `data/curated/systems_codings.csv`, `lineages.json`, `archive_sources.json`
-- the holdings, systems and panel files built from them (`site/data/holdings.json`, `systems.json`, `systems_panel.csv`, and `data/processed/`)
+- `data/curated/model_profiles_by_decade.csv`
+- the holdings, systems and panel files built from them (`site/data/holdings.json`, `systems.json`, `systems_panel.csv`, and `data/processed/`), except the files listed below
 
 ## Code: MIT
 Everything under `pipeline/`, `site/js/`, `site/css/`, the HTML pages and `.github/` is under the MIT licence in `LICENSE`.
@@ -22,6 +23,9 @@ Everything under `pipeline/`, `site/js/`, `site/css/`, the HTML pages and `.gith
 | `site/data/borders/` | historical-basemaps (A. Ourednik) | GPL-3.0 |
 | `site/data/land.json`, `land_dots.json` | Natural Earth via world-atlas | public domain / ISC |
 | UN agreement values in `systems.json` | Bailey, Strezhnev & Voeten | CC0 1.0 |
-| Openness and government share in `systems.json` | Penn World Table 11.0 | free with citation |
+| Openness and government share in `systems.json` | Penn World Table 11.0 | CC BY 4.0 |
+| Monetary checks in `systems_codings.csv`; anchor similarities in `data/processed/robustness/` | Ilzetzki, Reinhart & Rogoff (2019), Harvard Dataverse doi:10.7910/DVN/IDEXPY | CC0 1.0 |
+| State-ownership checks in `systems_codings.csv`; `state` similarities in `data/processed/robustness/similarity_B*.csv` | V-Dem (Coppedge et al.) | CC BY-SA 4.0 (share-alike) |
+| Legal-origin checks and similarities | La Porta, Lopez-de-Silanes & Shleifer (2008), as carried in CEPII Gravity | Etalab Open Licence 2.0 (attribution) |
 
 Full citations are on the site's Archive page.
