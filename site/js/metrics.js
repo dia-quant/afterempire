@@ -18,12 +18,19 @@
   const modelColour = (n, col) => (n === col ? C[col] : n === "SUN" ? C.soviet : C.uswb);
   const modelName = (n, col) => (n === col ? EMP[col] : n === "SUN" ? "Soviet" : n === "USA" ? "US / BW" : "—");
 
+  // lowest y-axis value: 0.3, or lower (to the tenth below) when any inheritance index is lower
+  function yFloor(vals) {
+    if (!vals) vals = Object.values(D.countries).flatMap((c) => Object.values(c.decades).map((r) => r.inherit)).filter((v) => v != null);
+    const lo = d3.min(vals);
+    return lo == null ? 0.3 : Math.min(0.3, Math.floor(lo * 10) / 10);
+  }
+
   // ---------------------------------------------------------- sheet 1
   function sheet1() {
     const decs = D.meta.decades, el = $("c1"); el.innerHTML = "";
     const W = el.clientWidth || 900, H = 340, m = { t: 12, r: 110, b: 28, l: 40 };
     const x = d3.scalePoint().domain(decs).range([m.l, W - m.r]).padding(0.2);
-    const y = d3.scaleLinear().domain([0.3, 1]).range([H - m.b, m.t]);
+    const y = d3.scaleLinear().domain([yFloor(), 1]).range([H - m.b, m.t]);
     const svg = d3.select(el).append("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("role", "img").attr("aria-label", "Inheritance index by decade for curated countries, with empire medians");
     svg.append("g").attr("class", "grid").selectAll("line").data(y.ticks(7)).join("line").attr("x1", m.l).attr("x2", W - m.r).attr("y1", (d) => y(d)).attr("y2", (d) => y(d));
     svg.append("g").attr("class", "axis").attr("transform", `translate(0,${H - m.b})`).call(d3.axisBottom(x));
@@ -96,7 +103,7 @@
     }
     const W = el.clientWidth || 900, H = 360, m = { t: 12, r: 20, b: 40, l: 44 };
     const x = d3.scaleLinear().domain([0, Math.min(1, (d3.max(pts, (p) => p.x) || 1) * 1.05)]).range([m.l, W - m.r]);
-    const y = d3.scaleLinear().domain([0.3, 1]).range([H - m.b, m.t]);
+    const y = d3.scaleLinear().domain([yFloor(pts.map((p) => p.y)), 1]).range([H - m.b, m.t]);
     const svg = d3.select(el).append("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("role", "img").attr("aria-label", "Share of trade with the former metropole against inheritance index");
     svg.append("g").attr("class", "grid").selectAll("line").data(y.ticks(7)).join("line").attr("x1", m.l).attr("x2", W - m.r).attr("y1", (d) => y(d)).attr("y2", (d) => y(d));
     svg.append("g").attr("class", "axis").attr("transform", `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(6).tickFormat(d3.format(".0%")));
