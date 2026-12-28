@@ -38,11 +38,12 @@ h1 { font-family: var(--f-sans); font-weight: 500; font-size: clamp(40px, 7vw, 6
 
 /* ---------- the drawer ---------- */
 .drawer { position: relative; margin-top: 70px; padding: 0 0 0; }
-.drawer::before, .drawer::after {   /* drawer side walls, leaning out towards the front */
-  content: ""; position: absolute; top: 20px; bottom: 120px; width: var(--line); background: var(--ink);
+.drawer::before, .drawer::after {   /* drawer side walls: a 2.2deg lean, reduced where the page margin leaves less room */
+  content: ""; position: absolute; top: 20px; height: calc(100% - 140px); background: var(--ink);
+  aspect-ratio: 0.0384; max-width: calc(10px + max(0px, (100vw - 1000px) / 2));
 }
-.drawer::before { left: 10px; transform: skewX(2.2deg); transform-origin: bottom; }
-.drawer::after { right: 10px; transform: skewX(-2.2deg); transform-origin: bottom; }
+.drawer::before { right: calc(100% - 10px - var(--line)); clip-path: polygon(0 0, var(--line) 0, 100% 100%, calc(100% - var(--line)) 100%); }
+.drawer::after { left: calc(100% - 10px - var(--line)); clip-path: polygon(calc(100% - var(--line)) 0, 100% 0, var(--line) 100%, 0 100%); }
 
 /* each row is narrower the further back it sits (top of the list) */
 .card, .divider {
